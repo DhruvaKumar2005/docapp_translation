@@ -1,0 +1,16 @@
+fastapi==0.104.1
+uvicorn==0.24.0
+websockets==12.0
+aiortc==1.6.0
+opencv-python==4.8.1.78
+numpy==1.24.3
+speechrecognition==3.10.0
+googletrans==3.1.0-alpha
+gtts==2.4.0
+pyaudio==0.2.11
+webrtcvad==2.0.10
+aiofiles==23.2.1
+jinja2==3.1.2
+python-multipart==0.0.6
+vosk==0.3.45
+pydub==0.25.1

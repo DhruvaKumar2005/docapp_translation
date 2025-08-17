@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Call Room - Real-Time Translator</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Video Call Room: {{ room_id }}</h1>
+            <div class="controls">
+                <select id="languageSelect">
+                    <option value="en">English</option>
+                    {% for lang_name, lang_code in supported_languages.items() %}
+                    <option value="{{ lang_code }}">{{ lang_name.title() }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </header>
+        
+        <main class="video-call-layout">
+            <div class="video-section">
+                <div class="video-grid">
+                    <video id="localVideo" autoplay muted playsinline></video>
+                    <div id="remoteVideos"></div>
+                </div>
+                
+                <div id="speechIndicators" class="speech-indicators"></div>
+            </div>
+            
+            <div class="translation-section">
+                <div class="translation-feed">
+                    <h3>Real-Time Translations</h3>
+                    <div id="translationFeed" class="translation-messages"></div>
+                </div>
+                
+                <div class="chat-section">
+                    <h3>Chat</h3>
+                    <div id="chatMessages" class="chat-messages"></div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Type a message...">
+                        <button id="sendMessage">Send</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/static/js/webrtc.js"></script>
+</body>
+</html>

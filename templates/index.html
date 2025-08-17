@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Video Call Translator</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="hero-section">
+            <h1>Real-Time Video Call Translator</h1>
+            <p>Connect with people worldwide with instant translation during video calls</p>
+        </header>
+
+        <main class="main-content">
+            <div class="room-section">
+                <div class="create-room">
+                    <h2>Start a New Video Call</h2>
+                    <div class="room-form">
+                        <input type="text" id="roomNameInput" placeholder="Enter room name or leave blank for random">
+                        <select id="defaultLanguage">
+                            <option value="en">Select your language</option>
+                            {% for lang_name, lang_code in supported_languages.items() %}
+                            <option value="{{ lang_code }}">{{ lang_name.title() }}</option>
+                            {% endfor %}
+                        </select>
+                        <button id="createRoomBtn" class="btn-primary">Create Room</button>
+                    </div>
+                    <p class="room-id-display" id="roomIdDisplay" style="display: none;">
+                        Room ID: <span id="generatedRoomId"></span>
+                        <button id="copyRoomId" class="btn-secondary">Copy</button>
+                    </p>
+                </div>
+
+                <div class="join-room">
+                    <h2>Join Existing Room</h2>
+                    <div class="room-form">
+                        <input type="text" id="joinRoomInput" placeholder="Enter room ID">
+                        <select id="joinLanguage">
+                            <option value="en">Select your language</option>
+                            {% for lang_name, lang_code in supported_languages.items() %}
+                            <option value="{{ lang_code }}">{{ lang_name.title() }}</option>
+                            {% endfor %}
+                        </select>
+                        <button id="joinRoomBtn" class="btn-primary">Join Room</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <h2>Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎥</div>
+                        <h3>Video Calling</h3>
+                        <p>High-quality video calls with multiple participants</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌍</div>
+                        <h3>Real-Time Translation</h3>
+                        <p>Instant translation of speech in over 40 languages</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎧</div>
+                        <h3>Audio Playback</h3>
+                        <p>Hear translations in natural-sounding voices</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>Text Chat</h3>
+                        <p>Send messages alongside video calls</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="supported-languages">
+                <h2>Supported Languages</h2>
+                <div class="languages-grid">
+                    {% for lang_name, lang_code in supported_languages.items() %}
+                    <div class="language-item">
+                        <span class="language-flag">{{ lang_code.upper() }}</span>
+                        <span class="language-name">{{ lang_name.title() }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Real-Time Video Call Translator. Built with FastAPI and WebRTC.</p>
+        </footer>
+    </div>
+
+    <div id="loadingModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="loading-spinner"></div>
+            <p>Setting up your video call...</p>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
